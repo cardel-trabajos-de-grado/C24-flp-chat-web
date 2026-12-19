@@ -1,6 +1,6 @@
 // Pasa a elementos el Markdown que usan los fragmentos: bloques de código, listas, negrita, cursiva y código.
 const crear = (etiqueta, ...hijos) => { const e = document.createElement(etiqueta); e.append(...hijos); return e; };
-const enLinea = (t) => t.split(/(`[^`\n]+`|\*\*[^\n]+?\*\*|\*[^*\s][^*\n]*\*)/).map((x) =>
+const enLinea = (t) => t.split(/(`[^`\n]+`|\*\*[^\n]+?\*\*|(?<![\w)])\*[^*\s](?:[^*\n]*[^*\s])?\*(?!\w))/).map((x) =>
   /^`.+`$/.test(x) ? crear("code", x.slice(1, -1)) : /^\*\*.+\*\*$/.test(x) ? crear("strong", ...enLinea(x.slice(2, -2))) : /^\*[^*].*\*$/.test(x) ? crear("em", x.slice(1, -1)) : x);
 
 export function pintarTexto(texto) {
