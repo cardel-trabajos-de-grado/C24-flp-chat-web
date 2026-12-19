@@ -59,6 +59,11 @@ function tarjeta(f, abierta) {
 }
 
 // ------------------------------------------------------------ Preguntar
+function aviso(resultados) {
+  const otros = resultados.filter((r) => !r.coincide).length;
+  return !otros ? "" : otros === resultados.length ? " Ninguno menciona esas palabras; son los más parecidos de esta fuente." : otros === 1 ? " Uno no menciona esas palabras, pero trata algo parecido." : ` ${otros} no mencionan esas palabras, pero tratan algo parecido.`;
+}
+
 function buscar() {
   const pregunta = $("pregunta").value.trim();
   if (!pregunta || !motor) return;
@@ -66,7 +71,7 @@ function buscar() {
   $("aviso").textContent = "";
   $("ver").open = false;
   $("asistente").hidden = !resultados.length;
-  $("estado").textContent = resultados.length ? `${resultados.length} fragmentos para "${pregunta}".` : "El material del curso no menciona esas palabras. Prueba con otras.";
+  $("estado").textContent = resultados.length ? `${resultados.length} fragmentos para "${pregunta}".${aviso(resultados)}` : "El material del curso no menciona esas palabras. Prueba con otras.";
   $("resultados").replaceChildren(...resultados.map((r, i) => tarjeta(r.fragmento, i < 2)));
   if (!resultados.length) return;
   $("mensaje").textContent = armarMensaje(prompt, pregunta, resultados.slice(0, 2).map((r) => r.fragmento), fuente);

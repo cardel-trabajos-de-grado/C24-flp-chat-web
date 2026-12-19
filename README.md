@@ -23,7 +23,7 @@ El corpus, sus vectores, la fórmula del recomendador y las instrucciones para e
 
 ## Diferencias con la aplicación original
 
-- **Búsqueda.** El original calcula el vector de la pregunta con `gemini-embedding-001`. Aquí la búsqueda empieza por palabras (BM25) y usa el promedio de los tres fragmentos que más coinciden como vector de la pregunta.
+- **Búsqueda.** El original calcula el vector de la pregunta con `gemini-embedding-001`. Aquí la búsqueda empieza por palabras (BM25) y usa el promedio de los tres fragmentos que más coinciden como vector de la pregunta, llevado a longitud 1. Con un filtro puede mostrar fragmentos parecidos que no contienen las palabras, y lo avisa.
 - **Respuestas.** El original las pide a Gemini. Aquí el estudiante lleva el mensaje al asistente que prefiera.
 - **Calificaciones.** El original califica cada respuesta de 1 a 5. Aquí se marca cada fragmento, y las dos opciones valen 5 y 1.
 - **Historial.** Se guarda en el navegador y se puede borrar.

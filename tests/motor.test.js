@@ -39,6 +39,9 @@ test("encuentra el tema de preguntas del curso", () => {
 
 test("respeta los filtros y no inventa resultados", () => {
   assert.ok(motor.buscar("ambientes", { fuente: "video" }).resultados.every((r) => r.fragmento.fuente === "video"));
+  const filtrados = motor.buscar("herencia super objetos", { fuente: "codigo" }).resultados;
+  assert.ok(filtrados.some((r) => r.coincide) && filtrados.some((r) => !r.coincide));
+  assert.deepEqual(palabras("currificar"), palabras("currificación"));
   assert.equal(motor.buscar("¿qué es?").resultados.length, 0);
   assert.equal(motor.buscar("xyzzy").resultados.length, 0);
   assert.equal(motor.perfil({ historial: [], preguntas: [], calificaciones: [{ id: 1, calificacion: 1 }] }).final, null);

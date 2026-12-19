@@ -5,7 +5,9 @@ const ALFA = 0.4, BETA = 0.3, GAMA = 0.3, DELTA = 0.2, DESCUENTO = 0.000001;
 export const LIMITE_HISTORIAL = 50, LIMITE_PREGUNTAS = 10, SEMILLAS = 3;
 
 const VACIAS = new Set(("a al algo ante asi aun bien cada como con cual cuales cuando de del desde donde dos el ella en entre era es esa ese eso esta este esto estos explica explicame fue ha hace hacer hacia hay la las le les lo los mas me mi muy necesito no nos o para pero por porque puede puedo que quien quiero saber se ser si sin sirve sobre son su sus tambien te tengo tiene todo tu un una uno unos usa usar y ya yo the of to").split(" "));
-const raiz = (p) => (p.length > 5 && p.endsWith("es") && !p.endsWith("ses") ? p.slice(0, -2) : p.length > 3 && p.endsWith("s") ? p.slice(0, -1) : p).replace(/(?<=.{3})[aeo]$/, "");
+const singular = (p) => (p.length > 5 && p.endsWith("es") && !p.endsWith("ses") ? p.slice(0, -2) : p.length > 3 && p.endsWith("s") ? p.slice(0, -1) : p);
+// Une las formas de un mismo verbo: currificar, currificada y currificación.
+const raiz = (p) => singular(p).replace(/(?<=.{4})(acion|ando|ad[ao]?|ar)$/, "").replace(/(?<=.{3})[aeo]$/, "");
 export const palabras = (t) => (t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().match(/[a-z0-9]+/g) ?? []).filter((p) => p.length > 1 && !VACIAS.has(p)).map(raiz);
 
 const norma = (v) => Math.hypot(...v);
@@ -57,7 +59,7 @@ export function crearMotor(fragmentos, bytes) {
     if (!puntos.size) return { semillas: [], resultados: [] };
     const semillas = [...puntos].sort((a, b) => b[1] - a[1] || a[0] - b[0]).slice(0, SEMILLAS).map(([id]) => id);
     const v = normalizar(promedio(semillas.map((id) => vector.get(id)))), mayor = Math.max(...puntos.values());
-    const resultados = fragmentos.filter((f) => pasa(f, filtro)).map((f) => ({ fragmento: f, puntaje: 0.6 * (puntos.get(f.id) ?? 0) / mayor + 0.4 * punto(v, vector.get(f.id)) }))
+    const resultados = fragmentos.filter((f) => pasa(f, filtro)).map((f) => ({ fragmento: f, coincide: puntos.has(f.id), puntaje: 0.6 * (puntos.get(f.id) ?? 0) / mayor + 0.4 * punto(v, vector.get(f.id)) }))
       .sort((a, b) => b.puntaje - a.puntaje).slice(0, cuantos);
     return { semillas, resultados };
   }
