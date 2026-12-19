@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLP Chat</title>
+<meta name="description" content="Busca en los videos, notas, presentaciones y código del curso Fundamentos de Compilación e Interpretación de Lenguajes de Programación, y recibe recomendaciones. Basado en el trabajo de grado de Juan Camilo Henao Gallego, Universidad del Valle.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%231f2a52'/><path d='M5 3.5l6 9M8 8l-3 4.5' fill='none' stroke='%23ffc857' stroke-width='1.8' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><div class="ancho">
+  <h1>FLP Chat</h1>
+  <p class="bajada">Encuentra en el material del curso Fundamentos de Compilación e Interpretación de Lenguajes de Programación la parte que responde tu pregunta.</p>
+  <p class="credito">Trabajo de grado de <strong>Juan Camilo Henao Gallego</strong>, Universidad del Valle, sede Tuluá, 2026. Dirigido por Carlos Andrés Delgado Saavedra.</p>
+</div></header>
+
+<main class="ancho">
+  <nav class="fila" aria-label="Secciones">
+    <button type="button" data-vista="preguntar">Preguntar</button>
+    <button type="button" data-vista="materiales">Materiales</button>
+    <button type="button" data-vista="para-ti">Para ti</button>
+  </nav>
+
+  <section id="preguntar" aria-labelledby="t1">
+    <h2 id="t1">¿Qué quieres entender?</h2>
+    <form id="buscador" class="buscador">
+      <label class="largo">Tu pregunta <input id="pregunta" maxlength="300" required autocomplete="off" placeholder="¿Qué guarda una clausura?"></label>
+      <label>Buscar en <select id="fuente"><option value="">Todo el material</option><option value="video">Videos</option><option value="notas">Notas de clase</option><option value="pdf">Presentaciones</option><option value="codigo">Código</option></select></label>
+      <button type="submit" class="principal" id="buscar" disabled>Buscar</button>
+    </form>
+    <div id="ejemplos" class="fila"></div>
+    <p id="estado" role="status">Cargando el material…</p>
+    <div id="asistente" class="tarjeta" hidden>
+      <h3>¿Quieres una explicación?</h3>
+      <p>Copia tu pregunta con los dos primeros resultados y las instrucciones del trabajo, y pégala en el asistente que uses, como Gemini, ChatGPT o Claude.</p>
+      <div class="fila"><button type="button" id="copiar">Copiar para el asistente</button><span id="aviso" role="status"></span></div>
+      <details id="ver"><summary>Ver el mensaje</summary><pre id="mensaje" tabindex="0"></pre></details>
+    </div>
+    <div id="resultados"></div>
+  </section>
+
+  <section id="materiales" aria-labelledby="t2" hidden>
+    <h2 id="t2">Materiales por tema</h2>
+    <div id="temas"></div>
+  </section>
+
+  <section id="para-ti" aria-labelledby="t3" hidden>
+    <h2 id="t3">Para ti</h2>
+    <p id="resumen"></p>
+    <div id="recomendaciones"></div>
+    <button type="button" id="borrar">Borrar mi historial</button>
+  </section>
+</main>
+
+<footer><div class="ancho">
+  <p>El trabajo, <em>Sistema de recomendación de materiales didácticos para el curso de Fundamentos de Compilación e Interpretación de Lenguajes de Programación</em>, preparó 1118 fragmentos del curso y un recomendador que aprende de lo que consultas. Los textos se prepararon con un modelo de lenguaje a partir del material, así que conviene comparar con la fuente. Tu historial se guarda solo en este navegador.</p>
+  <p><a href="https://github.com/cardel-trabajos-de-grado/C24-FLP_RAG_GEMINI">Servidor original</a> · <a href="https://github.com/cardel-trabajos-de-grado/C24-FRONT-CHAT-FLP">Interfaz original</a> · <a href="https://github.com/cardel-trabajos-de-grado/C24-flp-chat-web">Código de esta página</a> · <a href="https://cardel.github.io/proyectos.html">Otros trabajos dirigidos</a></p>
+</div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
