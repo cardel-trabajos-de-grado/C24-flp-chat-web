@@ -21,6 +21,8 @@ El corpus, sus vectores, la fórmula del recomendador y las instrucciones para e
 - **Materiales.** Enlaza los videos, las presentaciones y las notas de once temas.
 - **Para ti.** Sugiere fragmentos según lo leído, las últimas preguntas y las calificaciones.
 
+El material y la búsqueda también están en el chat de [FLP Viewer](https://flp-viewer-818127856033.us-central1.run.app/), donde una IA redacta la respuesta con las fuentes.
+
 ## Diferencias con la aplicación original
 
 - **Búsqueda.** El original calcula el vector de la pregunta con `gemini-embedding-001`. Aquí la búsqueda empieza por palabras (BM25) y usa el promedio de los tres fragmentos que más coinciden como vector de la pregunta, llevado a longitud 1. Con un filtro puede mostrar fragmentos parecidos que no contienen las palabras, y lo avisa.
