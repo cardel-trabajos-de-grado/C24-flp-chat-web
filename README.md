@@ -21,7 +21,7 @@ El corpus, sus vectores, la fórmula del recomendador y las instrucciones para e
 - **Materiales.** Enlaza los videos, las presentaciones y las notas de once temas.
 - **Para ti.** Sugiere fragmentos según lo leído, las últimas preguntas y las calificaciones.
 
-El material y la búsqueda también están en el chat de [FLP Viewer](https://flp-viewer-818127856033.us-central1.run.app/), donde una IA redacta la respuesta con las fuentes.
+El material y la búsqueda también están en el chat de [FLP Assistant](https://flp-assistant-818127856033.us-central1.run.app/), donde una IA redacta la respuesta con las fuentes.
 
 ## Diferencias con la aplicación original
 
